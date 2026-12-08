@@ -13,7 +13,7 @@ Python 3.10 or newer is recommended. In PowerShell, from the project directory:
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install gradio openai python-dotenv requests beautifulsoup4 langchain-openai langchain-core
+python -m pip install gradio openai python-dotenv requests beautifulsoup4 langchain langchain-core langchain-openai langchain-google-genai langchain-groq
 ```
 
 ### 2. Add your API key
@@ -57,6 +57,8 @@ stop the process when you are finished.
 | `memory_demo.py` | Supplying prior human and AI messages to a prompt using `MessagesPlaceholder`. |
 | `agent.py` | Defining a Python price lookup as a model-callable function tool. |
 | `app_agent.py` | A Gradio chat UI for the shop assistant, with suggested questions and a message history. |
+| `sing_tool.py` | A LangChain agent with one weather tool, showing how typed Python functions become callable tools. |
+| `mult_tool.py` | A LangChain agent with weather, location, population, and time tools, plus a trace of tool calls and results. |
 
 ## Concepts, step by step
 
@@ -119,10 +121,18 @@ dictionary, sends the result back to the model, and returns its final reply.
 The catalog is only sample data in code; add or connect a real inventory source
 before using this as a store assistant.
 
-The examples in `first_app.py`, `memory_demo.py`, and `summarizer_langchain.py`
-make live model requests when run. `agent.py` runs its sample questions only
-when launched directly with `python agent.py`; importing it from the Gradio app
-does not run those examples.
+`sing_tool.py` and `mult_tool.py` show the same idea using LangChain's
+`create_agent`: type annotations and docstrings describe Python functions the
+model may call. The multiple-tool example prints each tool call and result to
+make the agent loop visible. Its weather, location, population, and time data
+are hard-coded teaching examples, not live services.
+
+The examples in `first_app.py`, `memory_demo.py`, `summarizer_langchain.py`,
+`sing_tool.py`, and `mult_tool.py` make live model requests when run. `agent.py`
+runs its sample questions only when launched directly with `python agent.py`;
+importing it from the Gradio app does not run those examples. The LangChain
+agents select a provider near the top of each file; install the matching
+provider integration and set its API key in `.env` before switching providers.
 
 ## Notes
 
