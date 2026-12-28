@@ -16,6 +16,14 @@ py -m venv .venv
 python -m pip install gradio openai python-dotenv requests beautifulsoup4 langchain langchain-core langchain-openai langchain-google-genai langchain-groq
 ```
 
+The PDF RAG demo has additional dependencies. Install them in the same
+environment before running it:
+
+```powershell
+python -m pip install langchain-community langchain-text-splitters langchain-huggingface langchain-chroma pypdf sentence-transformers
+python pdf_chat.py
+```
+
 ### 2. Add your API key
 
 Create a `.env` file in the project root:
@@ -59,6 +67,7 @@ stop the process when you are finished.
 | `app_agent.py` | A Gradio chat UI for the shop assistant, with suggested questions and a message history. |
 | `sing_tool.py` | A LangChain agent with one weather tool, showing how typed Python functions become callable tools. |
 | `mult_tool.py` | A LangChain agent with weather, location, population, and time tools, plus a trace of tool calls and results. |
+| `pdf_chat.py` | A PDF question-answering demo that loads pages, chunks text, embeds chunks, retrieves relevant context, and asks a model to answer with page references. |
 
 ## Concepts, step by step
 
@@ -112,6 +121,16 @@ human/AI message pair as history. This shows that a model can answer a follow-up
 based on earlier messages when the application sends that history again. The
 example stores history in a Python list for that one run; it is not persistent
 memory or a database.
+
+### PDF question answering and RAG
+
+`pdf_chat.py` uses `PyPDFLoader` from `langchain-community` to extract PDF
+pages, then splits them into overlapping chunks. `HuggingFaceEmbeddings`
+converts chunks into vectors, and Chroma stores those vectors for similarity
+search. When a question arrives, the app retrieves the four closest chunks and
+sends only that context to the model. This pattern is called retrieval-
+augmented generation (RAG). The prompt asks for page citations, and Gradio
+provides a PDF upload and chat interface.
 
 ### Function tools and agents
 
